@@ -1,0 +1,211 @@
+[
+  {
+    "scenario": "evolving_retained",
+    "round": 0,
+    "active_memory": [
+      {
+        "round_index": 0,
+        "candidate_id": "edge_empty",
+        "component": "prompt",
+        "parent_version": 0,
+        "candidate_version": 1,
+        "validation_pass": 5,
+        "validation_total": 10,
+        "parent_validation_pass": 5,
+        "regressed_task_ids": [],
+        "accepted": false,
+        "reason": "not strictly better: 5/10 -> 5/10",
+        "evidence_signatures": [
+          "empty_or_boundary",
+          "import_error",
+          "syntax_or_format",
+          "wrong_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "evolving_retained",
+    "round": 1,
+    "active_memory": [
+      {
+        "round_index": 0,
+        "candidate_id": "edge_empty",
+        "component": "prompt",
+        "parent_version": 0,
+        "candidate_version": 1,
+        "validation_pass": 5,
+        "validation_total": 10,
+        "parent_validation_pass": 5,
+        "regressed_task_ids": [],
+        "accepted": false,
+        "reason": "not strictly better: 5/10 -> 5/10",
+        "evidence_signatures": [
+          "empty_or_boundary",
+          "import_error",
+          "syntax_or_format",
+          "wrong_answer"
+        ]
+      },
+      {
+        "round_index": 1,
+        "candidate_id": "simple_loop",
+        "component": "recovery",
+        "parent_version": 0,
+        "candidate_version": 1,
+        "validation_pass": 5,
+        "validation_total": 10,
+        "parent_validation_pass": 5,
+        "regressed_task_ids": [],
+        "accepted": false,
+        "reason": "not strictly better: 5/10 -> 5/10",
+        "evidence_signatures": [
+          "empty_or_boundary",
+          "import_error",
+          "syntax_or_format",
+          "wrong_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "evolving_retained",
+    "round": 2,
+    "active_memory": [
+      {
+        "round_index": 0,
+        "candidate_id": "edge_empty",
+        "component": "prompt",
+        "parent_version": 0,
+        "candidate_version": 1,
+        "validation_pass": 5,
+        "validation_total": 10,
+        "parent_validation_pass": 5,
+        "regressed_task_ids": [],
+        "accepted": false,
+        "reason": "not strictly better: 5/10 -> 5/10",
+        "evidence_signatures": [
+          "empty_or_boundary",
+          "import_error",
+          "syntax_or_format",
+          "wrong_answer"
+        ]
+      },
+      {
+        "round_index": 1,
+        "candidate_id": "simple_loop",
+        "component": "recovery",
+        "parent_version": 0,
+        "candidate_version": 1,
+        "validation_pass": 5,
+        "validation_total": 10,
+        "parent_validation_pass": 5,
+        "regressed_task_ids": [],
+        "accepted": false,
+        "reason": "not strictly better: 5/10 -> 5/10",
+        "evidence_signatures": [
+          "empty_or_boundary",
+          "import_error",
+          "syntax_or_format",
+          "wrong_answer"
+        ]
+      },
+      {
+        "round_index": 2,
+        "candidate_id": "example_trace",
+        "component": "recovery",
+        "parent_version": 0,
+        "candidate_version": 1,
+        "validation_pass": 4,
+        "validation_total": 10,
+        "parent_validation_pass": 5,
+        "regressed_task_ids": [
+          "HumanEval/45"
+        ],
+        "accepted": false,
+        "reason": "not strictly better: 5/10 -> 4/10",
+        "evidence_signatures": [
+          "empty_or_boundary",
+          "import_error",
+          "syntax_or_format",
+          "wrong_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "evolving_reset",
+    "round": 0,
+    "active_memory": [
+      {
+        "round_index": 0,
+        "candidate_id": "edge_empty",
+        "component": "prompt",
+        "parent_version": 0,
+        "candidate_version": 1,
+        "validation_pass": 5,
+        "validation_total": 10,
+        "parent_validation_pass": 5,
+        "regressed_task_ids": [],
+        "accepted": false,
+        "reason": "not strictly better: 5/10 -> 5/10",
+        "evidence_signatures": [
+          "empty_or_boundary",
+          "import_error",
+          "syntax_or_format",
+          "wrong_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "evolving_reset",
+    "round": 1,
+    "active_memory": [
+      {
+        "round_index": 1,
+        "candidate_id": "edge_empty",
+        "component": "prompt",
+        "parent_version": 0,
+        "candidate_version": 1,
+        "validation_pass": 5,
+        "validation_total": 10,
+        "parent_validation_pass": 5,
+        "regressed_task_ids": [],
+        "accepted": false,
+        "reason": "not strictly better: 5/10 -> 5/10",
+        "evidence_signatures": [
+          "empty_or_boundary",
+          "import_error",
+          "syntax_or_format",
+          "wrong_answer"
+        ]
+      }
+    ]
+  },
+  {
+    "scenario": "evolving_reset",
+    "round": 2,
+    "active_memory": [
+      {
+        "round_index": 2,
+        "candidate_id": "edge_empty",
+        "component": "prompt",
+        "parent_version": 0,
+        "candidate_version": 1,
+        "validation_pass": 5,
+        "validation_total": 10,
+        "parent_validation_pass": 5,
+        "regressed_task_ids": [],
+        "accepted": false,
+        "reason": "not strictly better: 5/10 -> 5/10",
+        "evidence_signatures": [
+          "empty_or_boundary",
+          "import_error",
+          "syntax_or_format",
+          "wrong_answer"
+        ]
+      }
+    ]
+  }
+]

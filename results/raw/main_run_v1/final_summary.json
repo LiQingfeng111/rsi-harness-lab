@@ -1,0 +1,198 @@
+{
+  "fixed": {
+    "passed": 8,
+    "total": 20,
+    "pass_rate": 0.4,
+    "procedure_policy_calls": 20,
+    "final_policy_calls": 20,
+    "families": {
+      "arithmetic_geometry_basic": {
+        "passed": 2,
+        "total": 2
+      },
+      "divisibility_primes": {
+        "passed": 0,
+        "total": 2
+      },
+      "list_pair_sum_zero": {
+        "passed": 1,
+        "total": 2
+      },
+      "numeric_conversion_encoding": {
+        "passed": 2,
+        "total": 2
+      },
+      "parentheses_balance": {
+        "passed": 0,
+        "total": 2
+      },
+      "recurrence_dp": {
+        "passed": 0,
+        "total": 2
+      },
+      "sequence_filter_stats": {
+        "passed": 2,
+        "total": 2
+      },
+      "sorting_selection_dedup": {
+        "passed": 0,
+        "total": 2
+      },
+      "string_scan_basics": {
+        "passed": 1,
+        "total": 2
+      },
+      "string_transform_parse": {
+        "passed": 0,
+        "total": 2
+      }
+    }
+  },
+  "fixed_retry": {
+    "passed": 12,
+    "total": 20,
+    "pass_rate": 0.6,
+    "procedure_policy_calls": 150,
+    "final_policy_calls": 150,
+    "families": {
+      "arithmetic_geometry_basic": {
+        "passed": 2,
+        "total": 2
+      },
+      "divisibility_primes": {
+        "passed": 2,
+        "total": 2
+      },
+      "list_pair_sum_zero": {
+        "passed": 1,
+        "total": 2
+      },
+      "numeric_conversion_encoding": {
+        "passed": 2,
+        "total": 2
+      },
+      "parentheses_balance": {
+        "passed": 0,
+        "total": 2
+      },
+      "recurrence_dp": {
+        "passed": 0,
+        "total": 2
+      },
+      "sequence_filter_stats": {
+        "passed": 2,
+        "total": 2
+      },
+      "sorting_selection_dedup": {
+        "passed": 1,
+        "total": 2
+      },
+      "string_scan_basics": {
+        "passed": 2,
+        "total": 2
+      },
+      "string_transform_parse": {
+        "passed": 0,
+        "total": 2
+      }
+    }
+  },
+  "evolving_retained": {
+    "passed": 8,
+    "total": 20,
+    "pass_rate": 0.4,
+    "procedure_policy_calls": 150,
+    "final_policy_calls": 20,
+    "families": {
+      "arithmetic_geometry_basic": {
+        "passed": 2,
+        "total": 2
+      },
+      "divisibility_primes": {
+        "passed": 0,
+        "total": 2
+      },
+      "list_pair_sum_zero": {
+        "passed": 1,
+        "total": 2
+      },
+      "numeric_conversion_encoding": {
+        "passed": 2,
+        "total": 2
+      },
+      "parentheses_balance": {
+        "passed": 0,
+        "total": 2
+      },
+      "recurrence_dp": {
+        "passed": 0,
+        "total": 2
+      },
+      "sequence_filter_stats": {
+        "passed": 2,
+        "total": 2
+      },
+      "sorting_selection_dedup": {
+        "passed": 0,
+        "total": 2
+      },
+      "string_scan_basics": {
+        "passed": 1,
+        "total": 2
+      },
+      "string_transform_parse": {
+        "passed": 0,
+        "total": 2
+      }
+    }
+  },
+  "evolving_reset": {
+    "passed": 8,
+    "total": 20,
+    "pass_rate": 0.4,
+    "procedure_policy_calls": 150,
+    "final_policy_calls": 20,
+    "families": {
+      "arithmetic_geometry_basic": {
+        "passed": 2,
+        "total": 2
+      },
+      "divisibility_primes": {
+        "passed": 0,
+        "total": 2
+      },
+      "list_pair_sum_zero": {
+        "passed": 1,
+        "total": 2
+      },
+      "numeric_conversion_encoding": {
+        "passed": 2,
+        "total": 2
+      },
+      "parentheses_balance": {
+        "passed": 0,
+        "total": 2
+      },
+      "recurrence_dp": {
+        "passed": 0,
+        "total": 2
+      },
+      "sequence_filter_stats": {
+        "passed": 2,
+        "total": 2
+      },
+      "sorting_selection_dedup": {
+        "passed": 0,
+        "total": 2
+      },
+      "string_scan_basics": {
+        "passed": 1,
+        "total": 2
+      },
+      "string_transform_parse": {
+        "passed": 0,
+        "total": 2
+      }
+    }
+  }
+}

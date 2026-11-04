@@ -1,0 +1,26 @@
+{
+  "model_path": "models/local-policy",
+  "model_name": "local-policy",
+  "data_sha256": "32177fed1818b2371df52e3fe41ba8e0695e6428c667dab1afb4e2328e0daf60",
+  "rounds": 3,
+  "max_new_tokens": 192,
+  "batch_size": 4,
+  "counts": {
+    "evolution": 30,
+    "validation": 10,
+    "test": 20
+  },
+  "decoding": {
+    "do_sample": true,
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "repetition_penalty": 1.05
+  },
+  "frozen": [
+    "policy weights",
+    "evaluator",
+    "test set",
+    "candidate edit library",
+    "scoring rule"
+  ]
+}

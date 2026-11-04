@@ -1,0 +1,306 @@
+{
+  "dataset": "HumanEval",
+  "source": "https://github.com/openai/human-eval",
+  "data_sha256": "32177fed1818b2371df52e3fe41ba8e0695e6428c667dab1afb4e2328e0daf60",
+  "selection_method": "ten predeclared semantic families x six tasks; sorted-position split 3/1/2",
+  "counts": {
+    "evolution": 30,
+    "validation": 10,
+    "test": 20
+  },
+  "splits": {
+    "evolution": [
+      "HumanEval/2",
+      "HumanEval/4",
+      "HumanEval/21",
+      "HumanEval/13",
+      "HumanEval/24",
+      "HumanEval/25",
+      "HumanEval/40",
+      "HumanEval/42",
+      "HumanEval/43",
+      "HumanEval/44",
+      "HumanEval/79",
+      "HumanEval/89",
+      "HumanEval/1",
+      "HumanEval/6",
+      "HumanEval/56",
+      "HumanEval/46",
+      "HumanEval/55",
+      "HumanEval/63",
+      "HumanEval/5",
+      "HumanEval/9",
+      "HumanEval/22",
+      "HumanEval/20",
+      "HumanEval/26",
+      "HumanEval/33",
+      "HumanEval/7",
+      "HumanEval/23",
+      "HumanEval/27",
+      "HumanEval/10",
+      "HumanEval/11",
+      "HumanEval/15"
+    ],
+    "validation": [
+      "HumanEval/45",
+      "HumanEval/31",
+      "HumanEval/109",
+      "HumanEval/93",
+      "HumanEval/61",
+      "HumanEval/84",
+      "HumanEval/30",
+      "HumanEval/37",
+      "HumanEval/28",
+      "HumanEval/16"
+    ],
+    "test": [
+      "HumanEval/71",
+      "HumanEval/157",
+      "HumanEval/59",
+      "HumanEval/82",
+      "HumanEval/133",
+      "HumanEval/137",
+      "HumanEval/131",
+      "HumanEval/162",
+      "HumanEval/119",
+      "HumanEval/132",
+      "HumanEval/129",
+      "HumanEval/148",
+      "HumanEval/34",
+      "HumanEval/35",
+      "HumanEval/70",
+      "HumanEval/88",
+      "HumanEval/51",
+      "HumanEval/64",
+      "HumanEval/38",
+      "HumanEval/50"
+    ]
+  },
+  "families": {
+    "string_scan_basics": {
+      "task_ids": [
+        "HumanEval/7",
+        "HumanEval/23",
+        "HumanEval/27",
+        "HumanEval/28",
+        "HumanEval/51",
+        "HumanEval/64"
+      ],
+      "evolution": [
+        "HumanEval/7",
+        "HumanEval/23",
+        "HumanEval/27"
+      ],
+      "validation": [
+        "HumanEval/28"
+      ],
+      "test": [
+        "HumanEval/51",
+        "HumanEval/64"
+      ]
+    },
+    "sequence_filter_stats": {
+      "task_ids": [
+        "HumanEval/5",
+        "HumanEval/9",
+        "HumanEval/22",
+        "HumanEval/30",
+        "HumanEval/34",
+        "HumanEval/35"
+      ],
+      "evolution": [
+        "HumanEval/5",
+        "HumanEval/9",
+        "HumanEval/22"
+      ],
+      "validation": [
+        "HumanEval/30"
+      ],
+      "test": [
+        "HumanEval/34",
+        "HumanEval/35"
+      ]
+    },
+    "string_transform_parse": {
+      "task_ids": [
+        "HumanEval/10",
+        "HumanEval/11",
+        "HumanEval/15",
+        "HumanEval/16",
+        "HumanEval/38",
+        "HumanEval/50"
+      ],
+      "evolution": [
+        "HumanEval/10",
+        "HumanEval/11",
+        "HumanEval/15"
+      ],
+      "validation": [
+        "HumanEval/16"
+      ],
+      "test": [
+        "HumanEval/38",
+        "HumanEval/50"
+      ]
+    },
+    "sorting_selection_dedup": {
+      "task_ids": [
+        "HumanEval/20",
+        "HumanEval/26",
+        "HumanEval/33",
+        "HumanEval/37",
+        "HumanEval/70",
+        "HumanEval/88"
+      ],
+      "evolution": [
+        "HumanEval/20",
+        "HumanEval/26",
+        "HumanEval/33"
+      ],
+      "validation": [
+        "HumanEval/37"
+      ],
+      "test": [
+        "HumanEval/70",
+        "HumanEval/88"
+      ]
+    },
+    "divisibility_primes": {
+      "task_ids": [
+        "HumanEval/13",
+        "HumanEval/24",
+        "HumanEval/25",
+        "HumanEval/31",
+        "HumanEval/59",
+        "HumanEval/82"
+      ],
+      "evolution": [
+        "HumanEval/13",
+        "HumanEval/24",
+        "HumanEval/25"
+      ],
+      "validation": [
+        "HumanEval/31"
+      ],
+      "test": [
+        "HumanEval/59",
+        "HumanEval/82"
+      ]
+    },
+    "recurrence_dp": {
+      "task_ids": [
+        "HumanEval/46",
+        "HumanEval/55",
+        "HumanEval/63",
+        "HumanEval/84",
+        "HumanEval/129",
+        "HumanEval/148"
+      ],
+      "evolution": [
+        "HumanEval/46",
+        "HumanEval/55",
+        "HumanEval/63"
+      ],
+      "validation": [
+        "HumanEval/84"
+      ],
+      "test": [
+        "HumanEval/129",
+        "HumanEval/148"
+      ]
+    },
+    "arithmetic_geometry_basic": {
+      "task_ids": [
+        "HumanEval/2",
+        "HumanEval/4",
+        "HumanEval/21",
+        "HumanEval/45",
+        "HumanEval/71",
+        "HumanEval/157"
+      ],
+      "evolution": [
+        "HumanEval/2",
+        "HumanEval/4",
+        "HumanEval/21"
+      ],
+      "validation": [
+        "HumanEval/45"
+      ],
+      "test": [
+        "HumanEval/71",
+        "HumanEval/157"
+      ]
+    },
+    "parentheses_balance": {
+      "task_ids": [
+        "HumanEval/1",
+        "HumanEval/6",
+        "HumanEval/56",
+        "HumanEval/61",
+        "HumanEval/119",
+        "HumanEval/132"
+      ],
+      "evolution": [
+        "HumanEval/1",
+        "HumanEval/6",
+        "HumanEval/56"
+      ],
+      "validation": [
+        "HumanEval/61"
+      ],
+      "test": [
+        "HumanEval/119",
+        "HumanEval/132"
+      ]
+    },
+    "list_pair_sum_zero": {
+      "task_ids": [
+        "HumanEval/40",
+        "HumanEval/42",
+        "HumanEval/43",
+        "HumanEval/109",
+        "HumanEval/133",
+        "HumanEval/137"
+      ],
+      "evolution": [
+        "HumanEval/40",
+        "HumanEval/42",
+        "HumanEval/43"
+      ],
+      "validation": [
+        "HumanEval/109"
+      ],
+      "test": [
+        "HumanEval/133",
+        "HumanEval/137"
+      ]
+    },
+    "numeric_conversion_encoding": {
+      "task_ids": [
+        "HumanEval/44",
+        "HumanEval/79",
+        "HumanEval/89",
+        "HumanEval/93",
+        "HumanEval/131",
+        "HumanEval/162"
+      ],
+      "evolution": [
+        "HumanEval/44",
+        "HumanEval/79",
+        "HumanEval/89"
+      ],
+      "validation": [
+        "HumanEval/93"
+      ],
+      "test": [
+        "HumanEval/131",
+        "HumanEval/162"
+      ]
+    }
+  },
+  "leakage_controls": [
+    "held-out tasks never used to propose, accept, or roll back edits",
+    "each family appears in all three splits",
+    "status assignment is independent of model performance"
+  ]
+}

@@ -1,0 +1,303 @@
+[
+  {
+    "scenario": "evolving_retained",
+    "round": 0,
+    "parent_harness": {
+      "version": 0,
+      "fingerprint": "b6a16c128dd1",
+      "edit_ids": [],
+      "instructions": [],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code."
+    },
+    "evolution_pass": 20,
+    "evolution_total": 30,
+    "evolution_failures": {
+      "empty_or_boundary": 1,
+      "import_error": 1,
+      "syntax_or_format": 2,
+      "wrong_answer": 6
+    },
+    "proposal": {
+      "edit_id": "edge_empty",
+      "component": "prompt",
+      "text": "Explicitly handle empty inputs, zero, duplicate values, and boundary sizes.",
+      "reason": "dominant failure signature: wrong_answer",
+      "target_signatures": [
+        "empty_or_boundary",
+        "wrong_answer"
+      ],
+      "proposal_calls": 0,
+      "proposal_tokens": 0,
+      "proposal_latency_s": 0.0
+    },
+    "candidate_harness": {
+      "version": 1,
+      "fingerprint": "e2d97aa337ca",
+      "edit_ids": [
+        "edge_empty"
+      ],
+      "instructions": [
+        "Explicitly handle empty inputs, zero, duplicate values, and boundary sizes."
+      ],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code.\nApply these generic implementation lessons:\n- Explicitly handle empty inputs, zero, duplicate values, and boundary sizes."
+    },
+    "validation_parent_pass": 5,
+    "validation_candidate_pass": 5,
+    "validation_total": 10,
+    "regressed_task_ids": [],
+    "accepted": false,
+    "reason": "not strictly better: 5/10 -> 5/10",
+    "active_memory_records": 1
+  },
+  {
+    "scenario": "evolving_retained",
+    "round": 1,
+    "parent_harness": {
+      "version": 0,
+      "fingerprint": "b6a16c128dd1",
+      "edit_ids": [],
+      "instructions": [],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code."
+    },
+    "evolution_pass": 18,
+    "evolution_total": 30,
+    "evolution_failures": {
+      "empty_or_boundary": 1,
+      "import_error": 2,
+      "syntax_or_format": 4,
+      "wrong_answer": 5
+    },
+    "proposal": {
+      "edit_id": "simple_loop",
+      "component": "recovery",
+      "text": "Prefer a direct, simple loop or standard-library built-in; revise overly complex drafts.",
+      "reason": "dominant failure signature: wrong_answer",
+      "target_signatures": [
+        "runtime_error",
+        "wrong_answer"
+      ],
+      "proposal_calls": 0,
+      "proposal_tokens": 0,
+      "proposal_latency_s": 0.0
+    },
+    "candidate_harness": {
+      "version": 1,
+      "fingerprint": "5f27bdd627ea",
+      "edit_ids": [
+        "simple_loop"
+      ],
+      "instructions": [
+        "Prefer a direct, simple loop or standard-library built-in; revise overly complex drafts."
+      ],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code.\nApply these generic implementation lessons:\n- Prefer a direct, simple loop or standard-library built-in; revise overly complex drafts."
+    },
+    "validation_parent_pass": 5,
+    "validation_candidate_pass": 5,
+    "validation_total": 10,
+    "regressed_task_ids": [],
+    "accepted": false,
+    "reason": "not strictly better: 5/10 -> 5/10",
+    "active_memory_records": 2
+  },
+  {
+    "scenario": "evolving_retained",
+    "round": 2,
+    "parent_harness": {
+      "version": 0,
+      "fingerprint": "b6a16c128dd1",
+      "edit_ids": [],
+      "instructions": [],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code."
+    },
+    "evolution_pass": 18,
+    "evolution_total": 30,
+    "evolution_failures": {
+      "empty_or_boundary": 1,
+      "import_error": 1,
+      "syntax_or_format": 3,
+      "wrong_answer": 7
+    },
+    "proposal": {
+      "edit_id": "example_trace",
+      "component": "recovery",
+      "text": "Quietly trace at least one stated example and one boundary case before finalizing.",
+      "reason": "dominant failure signature: wrong_answer",
+      "target_signatures": [
+        "wrong_answer"
+      ],
+      "proposal_calls": 0,
+      "proposal_tokens": 0,
+      "proposal_latency_s": 0.0
+    },
+    "candidate_harness": {
+      "version": 1,
+      "fingerprint": "c52fafe61e1e",
+      "edit_ids": [
+        "example_trace"
+      ],
+      "instructions": [
+        "Quietly trace at least one stated example and one boundary case before finalizing."
+      ],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code.\nApply these generic implementation lessons:\n- Quietly trace at least one stated example and one boundary case before finalizing."
+    },
+    "validation_parent_pass": 5,
+    "validation_candidate_pass": 4,
+    "validation_total": 10,
+    "regressed_task_ids": [
+      "HumanEval/45"
+    ],
+    "accepted": false,
+    "reason": "not strictly better: 5/10 -> 4/10",
+    "active_memory_records": 3
+  },
+  {
+    "scenario": "evolving_reset",
+    "round": 0,
+    "parent_harness": {
+      "version": 0,
+      "fingerprint": "b6a16c128dd1",
+      "edit_ids": [],
+      "instructions": [],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code."
+    },
+    "evolution_pass": 20,
+    "evolution_total": 30,
+    "evolution_failures": {
+      "empty_or_boundary": 1,
+      "import_error": 1,
+      "syntax_or_format": 2,
+      "wrong_answer": 6
+    },
+    "proposal": {
+      "edit_id": "edge_empty",
+      "component": "prompt",
+      "text": "Explicitly handle empty inputs, zero, duplicate values, and boundary sizes.",
+      "reason": "dominant failure signature: wrong_answer",
+      "target_signatures": [
+        "empty_or_boundary",
+        "wrong_answer"
+      ],
+      "proposal_calls": 0,
+      "proposal_tokens": 0,
+      "proposal_latency_s": 0.0
+    },
+    "candidate_harness": {
+      "version": 1,
+      "fingerprint": "e2d97aa337ca",
+      "edit_ids": [
+        "edge_empty"
+      ],
+      "instructions": [
+        "Explicitly handle empty inputs, zero, duplicate values, and boundary sizes."
+      ],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code.\nApply these generic implementation lessons:\n- Explicitly handle empty inputs, zero, duplicate values, and boundary sizes."
+    },
+    "validation_parent_pass": 5,
+    "validation_candidate_pass": 5,
+    "validation_total": 10,
+    "regressed_task_ids": [],
+    "accepted": false,
+    "reason": "not strictly better: 5/10 -> 5/10",
+    "active_memory_records": 1
+  },
+  {
+    "scenario": "evolving_reset",
+    "round": 1,
+    "parent_harness": {
+      "version": 0,
+      "fingerprint": "b6a16c128dd1",
+      "edit_ids": [],
+      "instructions": [],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code."
+    },
+    "evolution_pass": 18,
+    "evolution_total": 30,
+    "evolution_failures": {
+      "empty_or_boundary": 1,
+      "import_error": 2,
+      "syntax_or_format": 4,
+      "wrong_answer": 5
+    },
+    "proposal": {
+      "edit_id": "edge_empty",
+      "component": "prompt",
+      "text": "Explicitly handle empty inputs, zero, duplicate values, and boundary sizes.",
+      "reason": "dominant failure signature: wrong_answer",
+      "target_signatures": [
+        "empty_or_boundary",
+        "wrong_answer"
+      ],
+      "proposal_calls": 0,
+      "proposal_tokens": 0,
+      "proposal_latency_s": 0.0
+    },
+    "candidate_harness": {
+      "version": 1,
+      "fingerprint": "e2d97aa337ca",
+      "edit_ids": [
+        "edge_empty"
+      ],
+      "instructions": [
+        "Explicitly handle empty inputs, zero, duplicate values, and boundary sizes."
+      ],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code.\nApply these generic implementation lessons:\n- Explicitly handle empty inputs, zero, duplicate values, and boundary sizes."
+    },
+    "validation_parent_pass": 5,
+    "validation_candidate_pass": 5,
+    "validation_total": 10,
+    "regressed_task_ids": [],
+    "accepted": false,
+    "reason": "not strictly better: 5/10 -> 5/10",
+    "active_memory_records": 1
+  },
+  {
+    "scenario": "evolving_reset",
+    "round": 2,
+    "parent_harness": {
+      "version": 0,
+      "fingerprint": "b6a16c128dd1",
+      "edit_ids": [],
+      "instructions": [],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code."
+    },
+    "evolution_pass": 18,
+    "evolution_total": 30,
+    "evolution_failures": {
+      "empty_or_boundary": 1,
+      "import_error": 1,
+      "syntax_or_format": 3,
+      "wrong_answer": 7
+    },
+    "proposal": {
+      "edit_id": "edge_empty",
+      "component": "prompt",
+      "text": "Explicitly handle empty inputs, zero, duplicate values, and boundary sizes.",
+      "reason": "dominant failure signature: wrong_answer",
+      "target_signatures": [
+        "empty_or_boundary",
+        "wrong_answer"
+      ],
+      "proposal_calls": 0,
+      "proposal_tokens": 0,
+      "proposal_latency_s": 0.0
+    },
+    "candidate_harness": {
+      "version": 1,
+      "fingerprint": "e2d97aa337ca",
+      "edit_ids": [
+        "edge_empty"
+      ],
+      "instructions": [
+        "Explicitly handle empty inputs, zero, duplicate values, and boundary sizes."
+      ],
+      "system_prompt": "You are a Python code-completion engine. Complete the provided HumanEval function. Return executable Python only. Keep the exact function name and signature. Do not include tests, explanations, markdown fences, or text before/after the code.\nApply these generic implementation lessons:\n- Explicitly handle empty inputs, zero, duplicate values, and boundary sizes."
+    },
+    "validation_parent_pass": 5,
+    "validation_candidate_pass": 5,
+    "validation_total": 10,
+    "regressed_task_ids": [],
+    "accepted": false,
+    "reason": "not strictly better: 5/10 -> 5/10",
+    "active_memory_records": 1
+  }
+]

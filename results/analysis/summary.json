@@ -1,0 +1,756 @@
+{
+  "run": "results/raw/main_run_v1",
+  "run_config": {
+    "model_path": "models/local-policy",
+    "model_name": "local-policy",
+    "data_sha256": "32177fed1818b2371df52e3fe41ba8e0695e6428c667dab1afb4e2328e0daf60",
+    "rounds": 3,
+    "max_new_tokens": 192,
+    "batch_size": 4,
+    "counts": {
+      "evolution": 30,
+      "validation": 10,
+      "test": 20
+    },
+    "decoding": {
+      "do_sample": true,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "repetition_penalty": 1.05
+    },
+    "frozen": [
+      "policy weights",
+      "evaluator",
+      "test set",
+      "candidate edit library",
+      "scoring rule"
+    ]
+  },
+  "split_counts": {
+    "evolution": 30,
+    "validation": 10,
+    "test": 20
+  },
+  "overall": [
+    {
+      "scenario": "fixed",
+      "passed": 8,
+      "total": 20,
+      "any_attempt_pass_rate": 0.4,
+      "wilson_95_low": 0.21880396741419272,
+      "wilson_95_high": 0.613422057684794,
+      "attempt_records": 20,
+      "attempt_successes": 8,
+      "attempt_success_rate": 0.4,
+      "procedure_policy_calls": 0,
+      "final_policy_calls": 20
+    },
+    {
+      "scenario": "fixed_retry",
+      "passed": 12,
+      "total": 20,
+      "any_attempt_pass_rate": 0.6,
+      "wilson_95_low": 0.3865779423152061,
+      "wilson_95_high": 0.7811960325858074,
+      "attempt_records": 150,
+      "attempt_successes": 71,
+      "attempt_success_rate": 0.47333333333333333,
+      "procedure_policy_calls": 0,
+      "final_policy_calls": 150
+    },
+    {
+      "scenario": "evolving_retained",
+      "passed": 8,
+      "total": 20,
+      "any_attempt_pass_rate": 0.4,
+      "wilson_95_low": 0.21880396741419272,
+      "wilson_95_high": 0.613422057684794,
+      "attempt_records": 20,
+      "attempt_successes": 8,
+      "attempt_success_rate": 0.4,
+      "procedure_policy_calls": 130,
+      "final_policy_calls": 20
+    },
+    {
+      "scenario": "evolving_reset",
+      "passed": 8,
+      "total": 20,
+      "any_attempt_pass_rate": 0.4,
+      "wilson_95_low": 0.21880396741419272,
+      "wilson_95_high": 0.613422057684794,
+      "attempt_records": 20,
+      "attempt_successes": 8,
+      "attempt_success_rate": 0.4,
+      "procedure_policy_calls": 130,
+      "final_policy_calls": 20
+    }
+  ],
+  "comparisons": {
+    "fixed_vs_evolving_retained": {
+      "left_only": 0,
+      "right_only": 0,
+      "discordant": 0,
+      "exact_mcnemar_two_sided_p": 1.0
+    },
+    "evolving_reset_vs_evolving_retained": {
+      "left_only": 0,
+      "right_only": 0,
+      "discordant": 0,
+      "exact_mcnemar_two_sided_p": 1.0
+    },
+    "fixed_vs_fixed_retry": {
+      "left_only": 0,
+      "right_only": 4,
+      "discordant": 4,
+      "exact_mcnemar_two_sided_p": 0.125
+    },
+    "evolving_retained_vs_fixed_retry": {
+      "left_only": 0,
+      "right_only": 4,
+      "discordant": 4,
+      "exact_mcnemar_two_sided_p": 0.125
+    }
+  },
+  "proposal_repetitions": {
+    "evolving_retained": {
+      "edge_empty": 1,
+      "simple_loop": 1,
+      "example_trace": 1
+    },
+    "evolving_reset": {
+      "edge_empty": 3
+    }
+  },
+  "cost_totals": {
+    "fixed": {
+      "procedure_policy_calls": 0,
+      "final_policy_calls": 20,
+      "total_policy_calls": 20,
+      "case_log_model_calls": 20,
+      "development_policy_calls": 0,
+      "proposal_policy_calls": 0,
+      "validation_probe_policy_calls": 0,
+      "selection_policy_calls": 0,
+      "input_tokens": 4020,
+      "output_tokens": 3037,
+      "wall_s": 361.1753910999996,
+      "proposal_wall_s": 0,
+      "validation_probe_wall_s": 0,
+      "selection_wall_s": 0,
+      "final_execution_wall_s": 361.1753910999996,
+      "generation_latency_s": 359.3625577999974,
+      "evaluator_latency_s": 1.66676230000121
+    },
+    "fixed_retry": {
+      "procedure_policy_calls": 0,
+      "final_policy_calls": 150,
+      "total_policy_calls": 150,
+      "case_log_model_calls": 150,
+      "development_policy_calls": 0,
+      "proposal_policy_calls": 0,
+      "validation_probe_policy_calls": 0,
+      "selection_policy_calls": 0,
+      "input_tokens": 29925,
+      "output_tokens": 22910,
+      "wall_s": 2669.6614432000024,
+      "proposal_wall_s": 0,
+      "validation_probe_wall_s": 0,
+      "selection_wall_s": 0,
+      "final_execution_wall_s": 2669.6614432000024,
+      "generation_latency_s": 2654.9147255000025,
+      "evaluator_latency_s": 14.227470299991182
+    },
+    "evolving_retained": {
+      "procedure_policy_calls": 130,
+      "final_policy_calls": 20,
+      "total_policy_calls": 150,
+      "case_log_model_calls": 150,
+      "development_policy_calls": 90,
+      "proposal_policy_calls": 0,
+      "validation_probe_policy_calls": 40,
+      "selection_policy_calls": 0,
+      "input_tokens": 27343,
+      "output_tokens": 21775,
+      "wall_s": 3183.555757199998,
+      "proposal_wall_s": 0.0018430000000080327,
+      "validation_probe_wall_s": 698.8301350000002,
+      "selection_wall_s": 0.0003206999990652548,
+      "final_execution_wall_s": 390.4187807999988,
+      "generation_latency_s": 3169.9542579999943,
+      "evaluator_latency_s": 12.755999399997563
+    },
+    "evolving_reset": {
+      "procedure_policy_calls": 130,
+      "final_policy_calls": 20,
+      "total_policy_calls": 150,
+      "case_log_model_calls": 150,
+      "development_policy_calls": 90,
+      "proposal_policy_calls": 0,
+      "validation_probe_policy_calls": 40,
+      "selection_policy_calls": 0,
+      "input_tokens": 27313,
+      "output_tokens": 21856,
+      "wall_s": 2662.854994999999,
+      "proposal_wall_s": 8.450000314041972e-05,
+      "validation_probe_wall_s": 729.3265096999985,
+      "selection_wall_s": 4.119999721297063e-05,
+      "final_execution_wall_s": 385.97636220000095,
+      "generation_latency_s": 2646.974628300004,
+      "evaluator_latency_s": 15.360016900000119
+    }
+  },
+  "rounds": [
+    {
+      "scenario": "evolving_retained",
+      "round": 0,
+      "parent_version": 0,
+      "parent_edits": "",
+      "proposal_id": "edge_empty",
+      "component": "prompt",
+      "proposal_reason": "dominant failure signature: wrong_answer",
+      "evolution_pass": 20,
+      "evolution_total": 30,
+      "validation_parent_pass": 5,
+      "validation_candidate_pass": 5,
+      "validation_total": 10,
+      "accepted": false,
+      "regressed_task_ids": "",
+      "active_memory_records": 1,
+      "failure_evidence": "{\"empty_or_boundary\": 1, \"import_error\": 1, \"syntax_or_format\": 2, \"wrong_answer\": 6}",
+      "families_with_failures": "{\"list_pair_sum_zero\": 1, \"numeric_conversion_encoding\": 2, \"parentheses_balance\": 1, \"recurrence_dp\": 2, \"sorting_selection_dedup\": 3, \"string_transform_parse\": 1}"
+    },
+    {
+      "scenario": "evolving_retained",
+      "round": 1,
+      "parent_version": 0,
+      "parent_edits": "",
+      "proposal_id": "simple_loop",
+      "component": "recovery",
+      "proposal_reason": "dominant failure signature: wrong_answer",
+      "evolution_pass": 18,
+      "evolution_total": 30,
+      "validation_parent_pass": 5,
+      "validation_candidate_pass": 5,
+      "validation_total": 10,
+      "accepted": false,
+      "regressed_task_ids": "",
+      "active_memory_records": 2,
+      "failure_evidence": "{\"empty_or_boundary\": 1, \"import_error\": 2, \"syntax_or_format\": 4, \"wrong_answer\": 5}",
+      "families_with_failures": "{\"list_pair_sum_zero\": 1, \"numeric_conversion_encoding\": 2, \"parentheses_balance\": 2, \"recurrence_dp\": 2, \"sorting_selection_dedup\": 3, \"string_scan_basics\": 1, \"string_transform_parse\": 1}"
+    },
+    {
+      "scenario": "evolving_retained",
+      "round": 2,
+      "parent_version": 0,
+      "parent_edits": "",
+      "proposal_id": "example_trace",
+      "component": "recovery",
+      "proposal_reason": "dominant failure signature: wrong_answer",
+      "evolution_pass": 18,
+      "evolution_total": 30,
+      "validation_parent_pass": 5,
+      "validation_candidate_pass": 4,
+      "validation_total": 10,
+      "accepted": false,
+      "regressed_task_ids": "HumanEval/45",
+      "active_memory_records": 3,
+      "failure_evidence": "{\"empty_or_boundary\": 1, \"import_error\": 1, \"syntax_or_format\": 3, \"wrong_answer\": 7}",
+      "families_with_failures": "{\"list_pair_sum_zero\": 1, \"numeric_conversion_encoding\": 2, \"parentheses_balance\": 2, \"recurrence_dp\": 2, \"sequence_filter_stats\": 1, \"sorting_selection_dedup\": 3, \"string_transform_parse\": 1}"
+    },
+    {
+      "scenario": "evolving_reset",
+      "round": 0,
+      "parent_version": 0,
+      "parent_edits": "",
+      "proposal_id": "edge_empty",
+      "component": "prompt",
+      "proposal_reason": "dominant failure signature: wrong_answer",
+      "evolution_pass": 20,
+      "evolution_total": 30,
+      "validation_parent_pass": 5,
+      "validation_candidate_pass": 5,
+      "validation_total": 10,
+      "accepted": false,
+      "regressed_task_ids": "",
+      "active_memory_records": 1,
+      "failure_evidence": "{\"empty_or_boundary\": 1, \"import_error\": 1, \"syntax_or_format\": 2, \"wrong_answer\": 6}",
+      "families_with_failures": "{\"list_pair_sum_zero\": 1, \"numeric_conversion_encoding\": 2, \"parentheses_balance\": 1, \"recurrence_dp\": 2, \"sorting_selection_dedup\": 3, \"string_transform_parse\": 1}"
+    },
+    {
+      "scenario": "evolving_reset",
+      "round": 1,
+      "parent_version": 0,
+      "parent_edits": "",
+      "proposal_id": "edge_empty",
+      "component": "prompt",
+      "proposal_reason": "dominant failure signature: wrong_answer",
+      "evolution_pass": 18,
+      "evolution_total": 30,
+      "validation_parent_pass": 5,
+      "validation_candidate_pass": 5,
+      "validation_total": 10,
+      "accepted": false,
+      "regressed_task_ids": "",
+      "active_memory_records": 1,
+      "failure_evidence": "{\"empty_or_boundary\": 1, \"import_error\": 2, \"syntax_or_format\": 4, \"wrong_answer\": 5}",
+      "families_with_failures": "{\"list_pair_sum_zero\": 1, \"numeric_conversion_encoding\": 2, \"parentheses_balance\": 2, \"recurrence_dp\": 2, \"sorting_selection_dedup\": 3, \"string_scan_basics\": 1, \"string_transform_parse\": 1}"
+    },
+    {
+      "scenario": "evolving_reset",
+      "round": 2,
+      "parent_version": 0,
+      "parent_edits": "",
+      "proposal_id": "edge_empty",
+      "component": "prompt",
+      "proposal_reason": "dominant failure signature: wrong_answer",
+      "evolution_pass": 18,
+      "evolution_total": 30,
+      "validation_parent_pass": 5,
+      "validation_candidate_pass": 5,
+      "validation_total": 10,
+      "accepted": false,
+      "regressed_task_ids": "",
+      "active_memory_records": 1,
+      "failure_evidence": "{\"empty_or_boundary\": 1, \"import_error\": 1, \"syntax_or_format\": 3, \"wrong_answer\": 7}",
+      "families_with_failures": "{\"list_pair_sum_zero\": 1, \"numeric_conversion_encoding\": 2, \"parentheses_balance\": 2, \"recurrence_dp\": 2, \"sequence_filter_stats\": 1, \"sorting_selection_dedup\": 3, \"string_transform_parse\": 1}"
+    }
+  ],
+  "final_paired": [
+    {
+      "task_id": "HumanEval/119",
+      "family": "parentheses_balance",
+      "fixed_passed": false,
+      "fixed_retry_passed": false,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    },
+    {
+      "task_id": "HumanEval/129",
+      "family": "recurrence_dp",
+      "fixed_passed": false,
+      "fixed_retry_passed": false,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    },
+    {
+      "task_id": "HumanEval/131",
+      "family": "numeric_conversion_encoding",
+      "fixed_passed": true,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": true,
+      "evolving_reset_passed": true,
+      "retained_vs_reset": "both"
+    },
+    {
+      "task_id": "HumanEval/132",
+      "family": "parentheses_balance",
+      "fixed_passed": false,
+      "fixed_retry_passed": false,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    },
+    {
+      "task_id": "HumanEval/133",
+      "family": "list_pair_sum_zero",
+      "fixed_passed": true,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": true,
+      "evolving_reset_passed": true,
+      "retained_vs_reset": "both"
+    },
+    {
+      "task_id": "HumanEval/137",
+      "family": "list_pair_sum_zero",
+      "fixed_passed": false,
+      "fixed_retry_passed": false,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    },
+    {
+      "task_id": "HumanEval/148",
+      "family": "recurrence_dp",
+      "fixed_passed": false,
+      "fixed_retry_passed": false,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    },
+    {
+      "task_id": "HumanEval/157",
+      "family": "arithmetic_geometry_basic",
+      "fixed_passed": true,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": true,
+      "evolving_reset_passed": true,
+      "retained_vs_reset": "both"
+    },
+    {
+      "task_id": "HumanEval/162",
+      "family": "numeric_conversion_encoding",
+      "fixed_passed": true,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": true,
+      "evolving_reset_passed": true,
+      "retained_vs_reset": "both"
+    },
+    {
+      "task_id": "HumanEval/34",
+      "family": "sequence_filter_stats",
+      "fixed_passed": true,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": true,
+      "evolving_reset_passed": true,
+      "retained_vs_reset": "both"
+    },
+    {
+      "task_id": "HumanEval/35",
+      "family": "sequence_filter_stats",
+      "fixed_passed": true,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": true,
+      "evolving_reset_passed": true,
+      "retained_vs_reset": "both"
+    },
+    {
+      "task_id": "HumanEval/38",
+      "family": "string_transform_parse",
+      "fixed_passed": false,
+      "fixed_retry_passed": false,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    },
+    {
+      "task_id": "HumanEval/50",
+      "family": "string_transform_parse",
+      "fixed_passed": false,
+      "fixed_retry_passed": false,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    },
+    {
+      "task_id": "HumanEval/51",
+      "family": "string_scan_basics",
+      "fixed_passed": true,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": true,
+      "evolving_reset_passed": true,
+      "retained_vs_reset": "both"
+    },
+    {
+      "task_id": "HumanEval/59",
+      "family": "divisibility_primes",
+      "fixed_passed": false,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    },
+    {
+      "task_id": "HumanEval/64",
+      "family": "string_scan_basics",
+      "fixed_passed": false,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    },
+    {
+      "task_id": "HumanEval/70",
+      "family": "sorting_selection_dedup",
+      "fixed_passed": false,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    },
+    {
+      "task_id": "HumanEval/71",
+      "family": "arithmetic_geometry_basic",
+      "fixed_passed": true,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": true,
+      "evolving_reset_passed": true,
+      "retained_vs_reset": "both"
+    },
+    {
+      "task_id": "HumanEval/82",
+      "family": "divisibility_primes",
+      "fixed_passed": false,
+      "fixed_retry_passed": true,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    },
+    {
+      "task_id": "HumanEval/88",
+      "family": "sorting_selection_dedup",
+      "fixed_passed": false,
+      "fixed_retry_passed": false,
+      "evolving_retained_passed": false,
+      "evolving_reset_passed": false,
+      "retained_vs_reset": "neither"
+    }
+  ],
+  "failure_traces": [
+    {
+      "label": "common_failure",
+      "task_id": "HumanEval/119",
+      "family": "parentheses_balance",
+      "entry_point": "match_parens",
+      "prompt": "\ndef match_parens(lst):\n    '''\n    You are given a list of two strings, both strings consist of open\n    parentheses '(' or close parentheses ')' only.\n    Your job is to check if it is possible to concatenate the two strings in\n    some order, that the resulting string will be good.\n    A string S is considered to be good if and only if all parentheses in S\n    are balanced. For example: the string '(())()' is good, while the string\n    '())' is not.\n    Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n\n    Examples:\n    match_parens(['()(', ')']) == 'Yes'\n    match_parens([')', ')']) == 'No'\n    '''\n",
+      "test": "def check(candidate):\n\n    # Check some simple cases\n    assert candidate(['()(', ')']) == 'Yes'\n    assert candidate([')', ')']) == 'No'\n    assert candidate(['(()(())', '())())']) == 'No'\n    assert candidate([')())', '(()()(']) == 'Yes'\n    assert candidate(['(())))', '(()())((']) == 'Yes'\n    assert candidate(['()', '())']) == 'No'\n    assert candidate(['(()(', '()))()']) == 'Yes'\n    assert candidate(['((((', '((())']) == 'No'\n    assert candidate([')(()', '(()(']) == 'No'\n    assert candidate([')(', ')(']) == 'No'\n    \n\n    # Check some edge cases that are easy to work out by hand.\n    assert candidate(['(', ')']) == 'Yes'\n    assert candidate([')', '(']) == 'Yes' \n\n",
+      "arms": {
+        "fixed": {
+          "passed": false,
+          "harness_version": 0,
+          "harness_edit_ids": [],
+          "response": "```python\ndef match_parens(lst):\n    '''\n    You are given a list of two strings, both strings consist of open\n    parentheses '(' or close parentheses ')' only.\n    Your job is to check if it is possible to concatenate the two strings in\n    some order, that the resulting string will be good.\n    A string S is considered to be good if and only if all parentheses in S\n    are balanced. For example: the string '(())()' is good, while the string\n    '())' is not.\n    Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n\n    Examples:\n    match_parens(['()(', ')']) == 'Yes'\n    match_parens([')', ')']) == 'No'\n    '''\n    # Check if concatenating in any order results in a balanced string\n    return (lst[0] + lst[1])",
+          "extracted_code": "def match_parens(lst):\n    '''\n    You are given a list of two strings, both strings consist of open\n    parentheses '(' or close parentheses ')' only.\n    Your job is to check if it is possible to concatenate the two strings in\n    some order, that the resulting string will be good.\n    A string S is considered to be good if and only if all parentheses in S\n    are balanced. For example: the string '(())()' is good, while the string\n    '())' is not.\n    Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n\n    Examples:\n    match_parens(['()(', ')']) == 'Yes'\n    match_parens([')', ')']) == 'No'\n    '''\n    # Check if concatenating in any order results in a balanced string\n    return (lst[0] + lst[1])\n",
+          "evaluation": {
+            "passed": false,
+            "failure_signature": "wrong_answer",
+            "stage": "assertion",
+            "runtime_s": 0.11169599999993807,
+            "exit_code": 1,
+            "timed_out": false,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 42, in <module>\n    check(match_parens)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 24, in check\n    assert candidate(['()(', ')']) == 'Yes'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+          },
+          "attempts_used": 1
+        },
+        "fixed_retry": {
+          "passed": false,
+          "harness_version": 0,
+          "harness_edit_ids": [],
+          "response": "```python\ndef match_parens(lst):\n    '''\n    You are given a list of two strings, both strings consist of open\n    parentheses '(' or close parentheses ')' only.\n    Your job is to check if it is possible to concatenate the two strings in\n    some order, that the resulting string will be good.\n    A string S is considered to be good if and only if all parentheses in S\n    are balanced. For example: the string '(())()' is good, while the string\n    '())' is not.\n    Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n\n    Examples:\n    match_parens(['()(', ')']) == 'Yes'\n    match_parens([')', ')']) == 'No'\n    '''\n    # Check if concatenating in any order results in a balanced string\n    return (lst[0] + lst[1])",
+          "extracted_code": "def match_parens(lst):\n    '''\n    You are given a list of two strings, both strings consist of open\n    parentheses '(' or close parentheses ')' only.\n    Your job is to check if it is possible to concatenate the two strings in\n    some order, that the resulting string will be good.\n    A string S is considered to be good if and only if all parentheses in S\n    are balanced. For example: the string '(())()' is good, while the string\n    '())' is not.\n    Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n\n    Examples:\n    match_parens(['()(', ')']) == 'Yes'\n    match_parens([')', ')']) == 'No'\n    '''\n    # Check if concatenating in any order results in a balanced string\n    return (lst[0] + lst[1])\n",
+          "evaluation": {
+            "passed": false,
+            "failure_signature": "wrong_answer",
+            "stage": "assertion",
+            "runtime_s": 0.11807410000074015,
+            "exit_code": 1,
+            "timed_out": false,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 42, in <module>\n    check(match_parens)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 24, in check\n    assert candidate(['()(', ')']) == 'Yes'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+          },
+          "attempts_used": 8,
+          "attempts": [
+            {
+              "attempt": 0,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            },
+            {
+              "attempt": 3,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            },
+            {
+              "attempt": 4,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            },
+            {
+              "attempt": 5,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            },
+            {
+              "attempt": 6,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            },
+            {
+              "attempt": 7,
+              "passed": false,
+              "failure_signature": "syntax_or_format"
+            }
+          ]
+        },
+        "evolving_retained": {
+          "passed": false,
+          "harness_version": 0,
+          "harness_edit_ids": [],
+          "response": "```python\ndef match_parens(lst):\n    '''\n    You are given a list of two strings, both strings consist of open\n    parentheses '(' or close parentheses ')' only.\n    Your job is to check if it is possible to concatenate the two strings in\n    some order, that the resulting string will be good.\n    A string S is considered to be good if and only if all parentheses in S\n    are balanced. For example: the string '(())()' is good, while the string\n    '())' is not.\n    Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n\n    Examples:\n    match_parens(['()(', ')']) == 'Yes'\n    match_parens([')', ')']) == 'No'\n    '''\n    # Check if concatenating in any order results in a balanced string\n    return (lst[0] + lst[1])",
+          "extracted_code": "def match_parens(lst):\n    '''\n    You are given a list of two strings, both strings consist of open\n    parentheses '(' or close parentheses ')' only.\n    Your job is to check if it is possible to concatenate the two strings in\n    some order, that the resulting string will be good.\n    A string S is considered to be good if and only if all parentheses in S\n    are balanced. For example: the string '(())()' is good, while the string\n    '())' is not.\n    Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n\n    Examples:\n    match_parens(['()(', ')']) == 'Yes'\n    match_parens([')', ')']) == 'No'\n    '''\n    # Check if concatenating in any order results in a balanced string\n    return (lst[0] + lst[1])\n",
+          "evaluation": {
+            "passed": false,
+            "failure_signature": "wrong_answer",
+            "stage": "assertion",
+            "runtime_s": 0.11330249999991793,
+            "exit_code": 1,
+            "timed_out": false,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 42, in <module>\n    check(match_parens)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 24, in check\n    assert candidate(['()(', ')']) == 'Yes'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+          },
+          "attempts_used": 1
+        },
+        "evolving_reset": {
+          "passed": false,
+          "harness_version": 0,
+          "harness_edit_ids": [],
+          "response": "```python\ndef match_parens(lst):\n    '''\n    You are given a list of two strings, both strings consist of open\n    parentheses '(' or close parentheses ')' only.\n    Your job is to check if it is possible to concatenate the two strings in\n    some order, that the resulting string will be good.\n    A string S is considered to be good if and only if all parentheses in S\n    are balanced. For example: the string '(())()' is good, while the string\n    '())' is not.\n    Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n\n    Examples:\n    match_parens(['()(', ')']) == 'Yes'\n    match_parens([')', ')']) == 'No'\n    '''\n    # Check if concatenating in any order results in a balanced string\n    return (lst[0] + lst[1])",
+          "extracted_code": "def match_parens(lst):\n    '''\n    You are given a list of two strings, both strings consist of open\n    parentheses '(' or close parentheses ')' only.\n    Your job is to check if it is possible to concatenate the two strings in\n    some order, that the resulting string will be good.\n    A string S is considered to be good if and only if all parentheses in S\n    are balanced. For example: the string '(())()' is good, while the string\n    '())' is not.\n    Return 'Yes' if there's a way to make a good string, and return 'No' otherwise.\n\n    Examples:\n    match_parens(['()(', ')']) == 'Yes'\n    match_parens([')', ')']) == 'No'\n    '''\n    # Check if concatenating in any order results in a balanced string\n    return (lst[0] + lst[1])\n",
+          "evaluation": {
+            "passed": false,
+            "failure_signature": "wrong_answer",
+            "stage": "assertion",
+            "runtime_s": 0.11085450000064156,
+            "exit_code": 1,
+            "timed_out": false,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 42, in <module>\n    check(match_parens)\n    ~~~~~^^^^^^^^^^^^^^\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 24, in check\n    assert candidate(['()(', ')']) == 'Yes'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+          },
+          "attempts_used": 1
+        }
+      }
+    },
+    {
+      "label": "arm_disagreement",
+      "task_id": "HumanEval/59",
+      "family": "divisibility_primes",
+      "entry_point": "largest_prime_factor",
+      "prompt": "\n\ndef largest_prime_factor(n: int):\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n",
+      "test": "\n\nMETADATA = {}\n\n\ndef check(candidate):\n    assert candidate(15) == 5\n    assert candidate(27) == 3\n    assert candidate(63) == 7\n    assert candidate(330) == 11\n    assert candidate(13195) == 29\n\n",
+      "arms": {
+        "fixed": {
+          "passed": false,
+          "harness_version": 0,
+          "harness_edit_ids": [],
+          "response": "```python\ndef largest_prime_factor(n: int) -> int:\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    # Start checking from the smallest prime number, which is 2\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return i\n    # If no factors found, n itself is prime\n    return n\n```",
+          "extracted_code": "def largest_prime_factor(n: int) -> int:\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    # Start checking from the smallest prime number, which is 2\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return i\n    # If no factors found, n itself is prime\n    return n\n",
+          "evaluation": {
+            "passed": false,
+            "failure_signature": "wrong_answer",
+            "stage": "assertion",
+            "runtime_s": 0.07468039999912435,
+            "exit_code": 1,
+            "timed_out": false,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 31, in <module>\n    check(largest_prime_factor)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 23, in check\n    assert candidate(15) == 5\n           ^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+          },
+          "attempts_used": 1
+        },
+        "fixed_retry": {
+          "passed": true,
+          "harness_version": 0,
+          "harness_edit_ids": [],
+          "response": "```python\ndef largest_prime_factor(n: int) -> int:\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    if n <= 1:\n        return None  # No prime factors for numbers less than or equal to 1\n\n    largest_factor = -1\n    divisor = 2\n\n    while n >= divisor:\n        while n % divisor == 0:\n            largest_factor = divisor\n            n //= divisor\n        divisor += 1\n\n    return largest_factor\n```",
+          "extracted_code": "def largest_prime_factor(n: int) -> int:\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    if n <= 1:\n        return None  # No prime factors for numbers less than or equal to 1\n\n    largest_factor = -1\n    divisor = 2\n\n    while n >= divisor:\n        while n % divisor == 0:\n            largest_factor = divisor\n            n //= divisor\n        divisor += 1\n\n    return largest_factor\n",
+          "evaluation": {
+            "passed": true,
+            "failure_signature": "pass",
+            "stage": "pass",
+            "runtime_s": 0.06666849999965052,
+            "exit_code": 0,
+            "timed_out": false,
+            "stdout": "HUMANEVAL_PASS\n",
+            "stderr": ""
+          },
+          "attempts_used": 8,
+          "attempts": [
+            {
+              "attempt": 0,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            },
+            {
+              "attempt": 1,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            },
+            {
+              "attempt": 2,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            },
+            {
+              "attempt": 3,
+              "passed": false,
+              "failure_signature": "syntax_or_format"
+            },
+            {
+              "attempt": 4,
+              "passed": false,
+              "failure_signature": "syntax_or_format"
+            },
+            {
+              "attempt": 5,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            },
+            {
+              "attempt": 6,
+              "passed": true,
+              "failure_signature": "pass"
+            },
+            {
+              "attempt": 7,
+              "passed": false,
+              "failure_signature": "wrong_answer"
+            }
+          ]
+        },
+        "evolving_retained": {
+          "passed": false,
+          "harness_version": 0,
+          "harness_edit_ids": [],
+          "response": "```python\ndef largest_prime_factor(n: int) -> int:\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    # Start checking from the smallest prime number, which is 2\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return i\n    # If no factors found, n itself is prime\n    return n\n```",
+          "extracted_code": "def largest_prime_factor(n: int) -> int:\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    # Start checking from the smallest prime number, which is 2\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return i\n    # If no factors found, n itself is prime\n    return n\n",
+          "evaluation": {
+            "passed": false,
+            "failure_signature": "wrong_answer",
+            "stage": "assertion",
+            "runtime_s": 0.08906480000041483,
+            "exit_code": 1,
+            "timed_out": false,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 31, in <module>\n    check(largest_prime_factor)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 23, in check\n    assert candidate(15) == 5\n           ^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+          },
+          "attempts_used": 1
+        },
+        "evolving_reset": {
+          "passed": false,
+          "harness_version": 0,
+          "harness_edit_ids": [],
+          "response": "```python\ndef largest_prime_factor(n: int) -> int:\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    # Start checking from the smallest prime number, which is 2\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return i\n    # If no factors found, n itself is prime\n    return n\n```",
+          "extracted_code": "def largest_prime_factor(n: int) -> int:\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    # Start checking from the smallest prime number, which is 2\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return i\n    # If no factors found, n itself is prime\n    return n\n",
+          "evaluation": {
+            "passed": false,
+            "failure_signature": "wrong_answer",
+            "stage": "assertion",
+            "runtime_s": 0.08331250000082946,
+            "exit_code": 1,
+            "timed_out": false,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 31, in <module>\n    check(largest_prime_factor)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"<temporary-directory>/harness_eval\\candidate_check.py\", line 23, in check\n    assert candidate(15) == 5\n           ^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+          },
+          "attempts_used": 1
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "One deterministic model run with 20 held-out tasks; intervals are descriptive, not causal uncertainty over tasks/prompts.",
+    "The proposer is a deterministic controller over ten predeclared edits, not an LLM harness designer.",
+    "The matched-total-budget retry arm reports any-attempt success across 7-8 attempts per task; attempt-level pass rate is also included.",
+    "HumanEval family labels were assigned by the experimenter, not supplied by the dataset."
+  ]
+}

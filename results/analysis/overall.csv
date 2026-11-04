@@ -1,0 +1,5 @@
+scenario,passed,total,any_attempt_pass_rate,wilson_95_low,wilson_95_high,attempt_records,attempt_successes,attempt_success_rate,procedure_policy_calls,final_policy_calls
+fixed,8,20,0.4,0.21880396741419272,0.613422057684794,20,8,0.4,0,20
+fixed_retry,12,20,0.6,0.3865779423152061,0.7811960325858074,150,71,0.47333333333333333,0,150
+evolving_retained,8,20,0.4,0.21880396741419272,0.613422057684794,20,8,0.4,130,20
+evolving_reset,8,20,0.4,0.21880396741419272,0.613422057684794,20,8,0.4,130,20
